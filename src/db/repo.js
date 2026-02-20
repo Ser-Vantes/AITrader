@@ -77,9 +77,9 @@ export async function makeRepo() {
     // Realized PnL for current TZ-day (sum of closed trades pnl)
     pnlToday: (ts = Date.now()) => {
       const start = tzDayStartUtcTs(ts);
-      // Use COALESCE for sql.js compatibility (IFNULL not supported)
+      // sql.js doesn't support IFNULL or COALESCE, handle NULL in JS
       const res = db.exec(
-        `SELECT COALESCE(SUM(pnl), 0) AS s
+        `SELECT SUM(pnl) AS s
          FROM trades
          WHERE ts_open >= ${start}
            AND status = 'CLOSED'`
