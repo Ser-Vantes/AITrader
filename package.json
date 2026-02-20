@@ -1,0 +1,17 @@
+{
+  "name": "binance-orderflow-bot",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "ccxt": "^4.2.95",
+    "dotenv": "^16.4.5",
+    "node-fetch": "^3.3.2",
+    "pino": "^8.17.2",
+    "pino-pretty": "^10.3.1",
+    "sql.js": "^1.10.3"
+  }
+}
